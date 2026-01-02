@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swaraj Car Point</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    .file-input-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      border: 2px dashed #e2e8f0;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .file-input-label:hover {
+      border-color: #6366f1;
+      background-color: rgba(99, 102, 241, 0.05);
+    }
+    .file-input-label.dark:hover {
+      background-color: rgba(99, 102, 241, 0.1);
+    }
+    .file-input-label i {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #6366f1;
+    }
+    .dark .file-input-label {
+      border-color: #4b5563;
+    }
+    .dark .file-input-label i {
+      color: #818cf8;
+    }
+    .record-row:hover {
+      background-color: rgba(99, 102, 241, 0.05);
+    }
+    .dark .record-row:hover {
+      background-color: rgba(99, 102, 241, 0.1);
+    }
+    .status-indicator {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .status-self {
+      background-color: #10b981;
+    }
+    .status-consignment {
+      background-color: #ef4444;
+    }
+    .logo-placeholder {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #6366f1;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+  <!-- Login Screen -->
+  <div id="loginBox" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-gray-800 dark:to-gray-900 p-4">
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-8 w-full max-w-md">
+      <div class="text-center mb-8">
+        <div class="mx-auto w-16 text-xl"><img src="WhatsApp Image 2025-11-27 at 5.29.23 PM-Photoroom.png" alt="" srcset=""></div>
+        <h1 class="text-3xl font-bold mt-4 text-indigo-600 dark:text-indigo-400">Swaraj Car Point</h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-2">Enter your credentials to continue</p>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label for="username" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Username</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-user text-gray-400"></i>
+            </div>
+            <input type="text" id="username" placeholder="Username: admin" class="pl-10 w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-lock text-gray-400"></i>
+            </div>
+            <input type="password" id="password" placeholder="Password: admin123" class="pl-10 w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+        </div>
+        <button onclick="login()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+          <i class="fas fa-sign-in-alt mr-2"></i> Login
+        </button>
+      </div>
+      <div class="mt-6 text-center">
+        <p class="text-sm text-gray-500 dark:text-gray-400">Owner: Arshad Shaikh | Contact: 9665112811</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <div id="app" class="hidden min-h-screen">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+          <div class="flex items-center">
+            <div class="logo-placeholder text-xl">SCP</div>
+            <h1 class="ml-3 text-xl font-bold text-gray-900 dark:text-white">Swaraj Car Point</h1>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button onclick="toggleDarkMode()" class="p-2 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+              <i class="fas fa-moon dark:hidden"></i>
+              <i class="fas fa-sun hidden dark:inline"></i>
+            </button>
+            <button onclick="logout()" class="flex items-center space-x-2 bg-red-100 dark:bg-red-900/30 hover:bg-red-200 dark:hover:bg-red-900/50 text-red-600 dark:text-red-400 px-4 py-2 rounded-lg transition">
+              <i class="fas fa-sign-out-alt"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Form Section -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-6">Add New Car Record</h2>
+        
+        <!-- Purchase Type Toggle -->
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Purchase Type</label>
+          <div class="flex items-center space-x-4">
+            <div class="flex items-center">
+              <input type="radio" id="selfPurchase" name="purchaseType" value="self" checked class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 dark:border-gray-600 dark:bg-gray-700">
+              <label for="selfPurchase" class="ml-2 block text-sm text-gray-700 dark:text-gray-300 flex items-center">
+                <span class="status-indicator status-self"></span> Self Purchase
+              </label>
+            </div>
+            <div class="flex items-center">
+              <input type="radio" id="consignment" name="purchaseType" value="consignment" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 dark:border-gray-600 dark:bg-gray-700">
+              <label for="consignment" class="ml-2 block text-sm text-gray-700 dark:text-gray-300 flex items-center">
+                <span class="status-indicator status-consignment"></span> Consignment
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div>
+            <label for="carName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Car Name</label>
+            <input type="text" id="carName" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+          <div>
+            <label for="carModel" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Car Model</label>
+            <input type="text" id="carModel" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+          <div>
+            <label for="carDriven" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">KM Driven</label>
+            <input type="text" id="carDriven" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+          <div>
+            <label for="buyDate" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Buy Date</label>
+            <input type="date" id="buyDate" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+          <div>
+            <label for="buyPrice" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Buy Price</label>
+            <input type="number" id="buyPrice" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+          <div>
+            <label for="sellDate" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Sell Date</label>
+            <input type="date" id="sellDate" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+          <div>
+            <label for="sellPrice" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Sell Price</label>
+            <input type="number" id="sellPrice" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+          <div>
+            <label for="insurance" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Insurance</label>
+            <select id="insurance" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+              <option value="First Party">First Party</option>
+              <option value="Second Party">Second Party</option>
+              <option value="Third Party">Third Party</option>
+            </select>
+          </div>
+          <div>
+            <label for="tyreCondition" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tyre Condition</label>
+            <select id="tyreCondition" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+              <option>Good</option>
+              <option>Average</option>
+              <option>Bad</option>
+            </select>
+          </div>
+          <div>
+            <label for="carCondition" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Car Condition</label>
+            <select id="carCondition" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+              <option>Good</option>
+              <option>Average</option>
+              <option>Bad</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- File Uploads -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Car Images (4)</label>
+            <label for="carImages" class="file-input-label">
+              <i class="fas fa-images"></i>
+              <span class="text-sm text-gray-600 dark:text-gray-400">Click to upload</span>
+              <input type="file" id="carImages" multiple class="hidden" onchange="previewCarImages(this)">
+            </label>
+            <div id="carImagesPreview" class="mt-2 grid grid-cols-2 gap-2 hidden">
+              <!-- Preview images will be inserted here -->
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">RC Image</label>
+            <label for="rcImage" class="file-input-label">
+              <i class="fas fa-file-alt"></i>
+              <span class="text-sm text-gray-600 dark:text-gray-400">Click to upload</span>
+              <input type="file" id="rcImage" class="hidden" onchange="previewRcImage(this)">
+            </label>
+            <div id="rcImagePreview" class="mt-2 hidden">
+              <img id="rcPreview" class="h-24 rounded-lg object-cover border border-gray-200 dark:border-gray-600">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Buyer ID Proof</label>
+            <label for="idProof" class="file-input-label">
+              <i class="fas fa-id-card"></i>
+              <span class="text-sm text-gray-600 dark:text-gray-400">Click to upload</span>
+              <input type="file" id="idProof" class="hidden" onchange="previewIdProof(this)">
+            </label>
+            <div id="idProofPreview" class="mt-2 hidden">
+              <img id="idPreview" class="h-24 rounded-lg object-cover border border-gray-200 dark:border-gray-600">
+            </div>
+          </div>
+        </div>
+
+        <!-- Buyer Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="buyerName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Buyer Name</label>
+            <input type="text" id="buyerName" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+          <div>
+            <label for="buyerContact" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Buyer Contact</label>
+            <input type="text" id="buyerContact" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+          <div class="md:col-span-2">
+            <label for="buyerAddress" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Buyer Address</label>
+            <textarea id="buyerAddress" rows="2" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white"></textarea>
+          </div>
+          <div>
+            <label for="buyerCity" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">City/Village</label>
+            <input type="text" id="buyerCity" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap gap-4">
+          <button onclick="saveRecord()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-6 rounded-lg transition flex items-center">
+            <i class="fas fa-save mr-2"></i> Save Record
+          </button>
+          <button onclick="exportToExcel()" class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-6 rounded-lg transition flex items-center">
+            <i class="fas fa-file-excel mr-2"></i> Export to Excel
+          </button>
+          <button onclick="showBackupModal()" class="bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-6 rounded-lg transition flex items-center">
+            <i class="fas fa-database mr-2"></i> Backup/Restore
+          </button>
+        </div>
+      </div>
+
+      <!-- Records Section -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+          <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-4 md:mb-0">Car Records</h2>
+          <div class="relative w-full md:w-64">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-search text-gray-400"></i>
+            </div>
+            <input type="text" id="searchBox" placeholder="Search by Car or Buyer Name" oninput="renderRecords()" class="pl-10 w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+            <thead class="bg-gray-50 dark:bg-gray-700">
+              <tr>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Status</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Car</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Model</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">KM</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Buy Date</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Buy Price</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Sell Date</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Sell Price</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Insurance</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Tyre</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Condition</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Buyer</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Image</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="recordTable" class="bg-white divide-y divide-gray-200 dark:bg-gray-800 dark:divide-gray-700">
+              <!-- Records will be inserted here by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toBase64(file) {
+      return new Promise((resolve, reject) => {
+        try {
+          const reader = new FileReader();
+          reader.readAsDataURL(file);
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = error => {
+            console.error('Error reading file:', error);
+            reject(error);
+          };
+        } catch (error) {
+          console.error('Error processing file:', error);
+          reject(error);
+        }
+      });
+    }
+
+    const loginBox = document.getElementById('loginBox');
+    const app = document.getElementById('app');
+    
+    if (!loginBox || !app) {
+      console.error('Critical elements not found!');
+    }
+
+    // Initialize dark mode from localStorage
+    function initDarkMode() {
+      const isDark = localStorage.getItem('darkMode') === 'true';
+      document.documentElement.classList.toggle('dark', isDark);
+      updateDarkModeIcons(isDark);
+    }
+
+    // Update moon/sun icons based on current mode
+    function updateDarkModeIcons(isDark) {
+      const moonIcon = document.querySelector('.fa-moon');
+      const sunIcon = document.querySelector('.fa-sun');
+      if (moonIcon && sunIcon) {
+        moonIcon.classList.toggle('hidden', isDark);
+        sunIcon.classList.toggle('hidden', !isDark);
+      }
+    }
+
+    // Initialize dark mode on page load
+    initDarkMode();
+
+    function login() {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      console.log('Login attempt:', u, p); // Debug log
+      if (u === 'AS_SHAIKH' && p === '112811') {
+        loginBox.classList.add('hidden');
+        app.classList.remove('hidden');
+        renderRecords();
+        console.log('Login successful'); // Debug log
+      } else {
+        console.log('Login failed'); // Debug log
+        showNotification('Wrong username or password', 'error');
+      }
+    }
+
+    function logout() {
+      location.reload();
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('darkMode', isDark);
+      updateDarkModeIcons(isDark);
+    }
+
+    function getData() {
+      return JSON.parse(localStorage.getItem('carRecords') || '[]');
+    }
+
+    function setData(data) {
+      localStorage.setItem('carRecords', JSON.stringify(data));
+    }
+
+    // Image preview functions
+    function previewCarImages(input) {
+      const previewContainer = document.getElementById('carImagesPreview');
+      previewContainer.innerHTML = '';
+      previewContainer.classList.remove('hidden');
+      
+      if (input.files) {
+        Array.from(input.files).forEach((file, i) => {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const container = document.createElement('div');
+            container.className = 'space-y-1';
+            
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            img.className = 'h-24 w-full rounded-lg object-cover border border-gray-200 dark:border-gray-600';
+            
+            const info = document.createElement('div');
+            info.className = 'text-xs text-gray-500 dark:text-gray-400 truncate';
+            info.textContent = `${file.name} (${(file.size / 1024).toFixed(1)}KB)`;
+            
+            container.appendChild(img);
+            container.appendChild(info);
+            previewContainer.appendChild(container);
+          }
+          reader.readAsDataURL(file);
+        });
+      }
+    }
+
+    function previewRcImage(input) {
+      const previewContainer = document.getElementById('rcImagePreview');
+      const previewImg = document.getElementById('rcPreview');
+      previewContainer.classList.remove('hidden');
+      
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImg.src = e.target.result;
+          
+          // Add file info
+          const info = document.createElement('div');
+          info.className = 'text-xs text-center mt-1 text-gray-500 dark:text-gray-400';
+          info.textContent = `${file.name} (${(file.size / 1024).toFixed(1)}KB)`;
+          
+          // Remove previous info if exists
+          const oldInfo = previewContainer.querySelector('.file-info');
+          if (oldInfo) oldInfo.remove();
+          
+          info.classList.add('file-info');
+          previewContainer.appendChild(info);
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function previewIdProof(input) {
+      const previewContainer = document.getElementById('idProofPreview');
+      const previewImg = document.getElementById('idPreview');
+      previewContainer.classList.remove('hidden');
+      
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImg.src = e.target.result;
+          
+          // Add file info
+          const info = document.createElement('div');
+          info.className = 'text-xs text-center mt-1 text-gray-500 dark:text-gray-400';
+          info.textContent = `${file.name} (${(file.size / 1024).toFixed(1)}KB)`;
+          
+          // Remove previous info if exists
+          const oldInfo = previewContainer.querySelector('.file-info');
+          if (oldInfo) oldInfo.remove();
+          
+          info.classList.add('file-info');
+          previewContainer.appendChild(info);
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    async function saveRecord() {
+      const data = getData();
+      const purchaseType = document.querySelector('input[name="purchaseType"]:checked').value;
+      
+      // Get image data
+      const carImagesInput = document.getElementById('carImages');
+      const rcImageInput = document.getElementById('rcImage');
+      const idProofInput = document.getElementById('idProof');
+      
+      // Process car images
+      const carImages = [];
+      if (carImagesInput.files && carImagesInput.files.length > 0) {
+        const imagePromises = Array.from(carImagesInput.files).map(file => toBase64(file));
+        carImages.push(...await Promise.all(imagePromises));
+      }
+      
+      // Process other images
+      const rcImage = rcImageInput.files && rcImageInput.files[0] ? await toBase64(rcImageInput.files[0]) : '';
+      const idProof = idProofInput.files && idProofInput.files[0] ? await toBase64(idProofInput.files[0]) : '';
+      
+      const record = {
+        purchaseType: purchaseType,
+        carName: document.getElementById('carName').value,
+        carModel: document.getElementById('carModel').value,
+        carDriven: document.getElementById('carDriven').value,
+        buyDate: document.getElementById('buyDate').value,
+        buyPrice: document.getElementById('buyPrice').value,
+        sellDate: document.getElementById('sellDate').value,
+        sellPrice: document.getElementById('sellPrice').value,
+        insurance: document.getElementById('insurance').value,
+        tyreCondition: document.getElementById('tyreCondition').value,
+        carCondition: document.getElementById('carCondition').value,
+        buyerName: document.getElementById('buyerName').value,
+        buyerContact: document.getElementById('buyerContact').value,
+        buyerAddress: document.getElementById('buyerAddress').value,
+        buyerCity: document.getElementById('buyerCity').value,
+        carImages: carImages,
+        rcImage: rcImage,
+        idProof: idProof,
+      };
+
+      // Validate required fields
+      if (!record.carName || !record.buyerName || !record.buyPrice) {
+        showNotification('Please fill in all required fields (Car Name, Buyer Name, Buy Price)', 'error');
+        return;
+      }
+
+      if (isNaN(record.buyPrice) || parseFloat(record.buyPrice) <= 0) {
+        showNotification('Please enter a valid buy price', 'error');
+        return;
+      }
+
+      data.push(record);
+      setData(data);
+      console.log('Saved record:', record); // Debug log
+      renderRecords();
+      clearForm();
+      showNotification('Record saved successfully!', 'success');
+    }
+
+    function clearForm() {
+      document.getElementById('carName').value = '';
+      document.getElementById('carImages').value = '';
+      document.getElementById('rcImage').value = '';
+      document.getElementById('idProof').value = '';
+      document.getElementById('carImagesPreview').innerHTML = '';
+      document.getElementById('carImagesPreview').classList.add('hidden');
+      document.getElementById('rcImagePreview').classList.add('hidden');
+      document.getElementById('idProofPreview').classList.add('hidden');
+      document.getElementById('carModel').value = '';
+      document.getElementById('carDriven').value = '';
+      document.getElementById('buyDate').value = '';
+      document.getElementById('buyPrice').value = '';
+      document.getElementById('sellDate').value = '';
+      document.getElementById('sellPrice').value = '';
+      document.getElementById('buyerName').value = '';
+      document.getElementById('buyerContact').value = '';
+      document.getElementById('buyerAddress').value = '';
+      document.getElementById('buyerCity').value = '';
+      document.getElementById('selfPurchase').checked = true;
+    }
+
+    function renderRecords() {
+      const data = getData();
+      const search = document.getElementById('searchBox').value.toLowerCase();
+      const tbody = document.querySelector('#recordTable');
+      tbody.innerHTML = '';
+
+      if (data.length === 0) {
+        const row = document.createElement('tr');
+        row.className = 'bg-white dark:bg-gray-800';
+        row.innerHTML = `
+          <td colspan="13" class="px-6 py-4 text-center text-gray-500 dark:text-gray-400">
+            No records found. Add your first car record!
+          </td>
+        `;
+        tbody.appendChild(row);
+        return;
+      }
+
+      data.forEach((r, i) => {
+        if (r.carName.toLowerCase().includes(search) || r.buyerName.toLowerCase().includes(search)) {
+          const row = document.createElement('tr');
+          row.className = 'record-row bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700';
+          row.innerHTML = `
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+              <span class="status-indicator ${r.purchaseType === 'self' ? 'status-self' : 'status-consignment'}" title="${r.purchaseType === 'self' ? 'Self Purchase' : 'Consignment'}"></span>
+              ${r.purchaseType === 'self' ? 'Self' : 'Consign'}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">${r.carName}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${r.carModel}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${r.carDriven}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${r.buyDate}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">₹${r.buyPrice}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${r.sellDate || '-'}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${r.sellPrice ? '₹' + r.sellPrice : '-'}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${r.insurance}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${r.tyreCondition}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${r.carCondition}</td>
+            <td class="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">
+              <div class="font-medium">${r.buyerName}</div>
+              <div>${r.buyerContact}</div>
+              <div class="text-xs text-gray-400">${r.buyerCity}</div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              ${r.carImages && r.carImages.length > 0 ? 
+                `<img src="${r.carImages[0]}" 
+                      class="h-12 w-12 rounded-lg object-cover border border-gray-200 dark:border-gray-600 cursor-pointer"
+                      alt="Car image"
+                      onclick="showImageModal(${JSON.stringify(r.carImages)})">` : 
+                '<div class="h-12 w-12 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center">' +
+                '<i class="fas fa-car text-gray-400"></i></div>'}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <button onclick="editRecord(${i})" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 mr-3">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button onclick="deleteRecord(${i})" class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </td>
+          `;
+          tbody.appendChild(row);
+        }
+      });
+    }
+
+    function deleteRecord(index) {
+      if (!confirm('Are you sure you want to delete this record?')) return;
+              
+      const data = getData();
+      data.splice(index, 1);
+      setData(data);
+      renderRecords();
+      showNotification('Record deleted successfully', 'success');
+    }
+
+    function editRecord(index) {
+      const r = getData()[index];
+      
+      // Set purchase type
+      if (r.purchaseType === 'self') {
+        document.getElementById('selfPurchase').checked = true;
+      } else {
+        document.getElementById('consignment').checked = true;
+      }
+      
+      document.getElementById('carName').value = r.carName || '';
+      document.getElementById('carModel').value = r.carModel || '';
+      document.getElementById('carDriven').value = r.carDriven || '';
+      document.getElementById('buyDate').value = r.buyDate || '';
+      document.getElementById('buyPrice').value = r.buyPrice || '';
+      document.getElementById('sellDate').value = r.sellDate || '';
+      document.getElementById('sellPrice').value = r.sellPrice || '';
+      document.getElementById('insurance').value = r.insurance || 'First Party';
+      document.getElementById('tyreCondition').value = r.tyreCondition || 'Good';
+      document.getElementById('carCondition').value = r.carCondition || 'Good';
+      document.getElementById('buyerName').value = r.buyerName || '';
+      document.getElementById('buyerContact').value = r.buyerContact || '';
+      document.getElementById('buyerAddress').value = r.buyerAddress || '';
+      document.getElementById('buyerCity').value = r.buyerCity || '';
+      
+      // Clear image previews
+      document.getElementById('carImagesPreview').innerHTML = '';
+      document.getElementById('carImagesPreview').classList.add('hidden');
+      document.getElementById('rcImagePreview').classList.add('hidden');
+      document.getElementById('idProofPreview').classList.add('hidden');
+      
+      showNotification('Record loaded for editing', 'info');
+      
+      // Scroll to form
+      document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function exportToExcel() {
+      let data = getData();
+      if (data.length === 0) {
+        showNotification('No records to export', 'warning');
+        return;
+      }
+              
+      let csv = "Purchase Type,Car Name,Model,KM,Buy Date,Buy Price,Sell Date,Sell Price,Insurance,Tyre,Condition,Buyer Name,Contact,Address,City\n";
+      data.forEach(d => {
+        csv += `${d.purchaseType === 'self' ? 'Self Purchase' : 'Consignment'},${d.carName},${d.carModel},${d.carDriven},${d.buyDate},${d.buyPrice},${d.sellDate || ''},${d.sellPrice || ''},${d.insurance},${d.tyreCondition},${d.carCondition},${d.buyerName},${d.buyerContact},"${d.buyerAddress}",${d.buyerCity}\n`;
+      });
+              
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'swaraj_car_point_records.csv';
+      link.click();
+      showNotification('Export completed successfully', 'success');
+    }
+
+    // Backup/Restore functions
+    function showBackupModal() {
+      document.getElementById('backupModal').classList.remove('hidden');
+      document.getElementById('restoreFile').value = ''; // Clear previous file selection
+    }
+
+    function hideBackupModal() {
+      document.getElementById('backupModal').classList.add('hidden');
+    }
+
+    function createBackup() {
+      try {
+        const data = getData();
+        if (data.length === 0) {
+          showNotification('No records to backup', 'warning');
+          return;
+        }
+        
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const today = new Date();
+        const dateStr = `${today.getFullYear()}-${(today.getMonth()+1).toString().padStart(2, '0')}-${today.getDate().toString().padStart(2, '0')}`;
+        a.download = `swaraj_car_point_backup_${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showNotification('Backup created successfully', 'success');
+      } catch (error) {
+        console.error('Backup error:', error);
+        showNotification('Failed to create backup', 'error');
+      }
+    }
+
+    function restoreBackup() {
+      const fileInput = document.getElementById('restoreFile');
+      if (!fileInput.files || fileInput.files.length === 0) {
+        showNotification('Please select a backup file first', 'error');
+        return;
+      }
+
+      const file = fileInput.files[0];
+      if (file.type !== 'application/json' && !file.name.endsWith('.json')) {
+        showNotification('Please select a valid JSON backup file', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data)) {
+            throw new Error('Invalid data format');
+          }
+          
+          if (!confirm(`This will replace all current data with ${data.length} records from backup. Continue?`)) {
+            return;
+          }
+          
+          setData(data);
+          renderRecords();
+          showNotification(`Successfully restored ${data.length} records`, 'success');
+          hideBackupModal();
+        } catch (err) {
+          console.error('Restore error:', err);
+          showNotification('Invalid backup file format', 'error');
+        }
+      };
+      reader.onerror = function() {
+        showNotification('Error reading backup file', 'error');
+      };
+      reader.readAsText(file);
+    }
+
+    // Image modal functions
+    function showImageModal(images) {
+      const modal = document.getElementById('imageModal');
+      const container = document.getElementById('modalImages');
+      container.innerHTML = '';
+      
+      images.forEach(img => {
+        const imgElement = document.createElement('img');
+        imgElement.src = img;
+        imgElement.className = 'w-full h-auto rounded-lg border border-gray-200 dark:border-gray-600';
+        imgElement.alt = 'Car image';
+        container.appendChild(imgElement);
+      });
+      
+      modal.classList.remove('hidden');
+    }
+
+    function closeImageModal() {
+      document.getElementById('imageModal').classList.add('hidden');
+    }
+
+    function showNotification(message, type) {
+      const notification = document.createElement('div');
+      notification.className = `fixed bottom-4 right-4 px-6 py-3 rounded-lg shadow-lg text-white ${
+        type === 'error' ? 'bg-red-500' : 
+        type === 'success' ? 'bg-green-500' : 
+        type === 'warning' ? 'bg-yellow-500' : 'bg-blue-500'
+      }`;
+      notification.innerHTML = `
+        <div class="flex items-center">
+          <i class="fas ${
+            type === 'error' ? 'fa-exclamation-circle' : 
+            type === 'success' ? 'fa-check-circle' : 
+            type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'
+          } mr-2"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      document.body.appendChild(notification);
+              
+      setTimeout(() => {
+        notification.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => notification.remove(), 300);
+      }, 3000);
+    }
+  </script>
+
+  <!-- Backup Modal -->
+  <div id="backupModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 w-full max-w-md">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Backup & Restore</h3>
+        <button onclick="hideBackupModal()" class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="space-y-4">
+        <div>
+          <button onclick="createBackup()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg transition flex items-center justify-center">
+            <i class="fas fa-download mr-2"></i> Create Backup
+          </button>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Downloads all records as JSON file</p>
+        </div>
+        
+        <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Restore from Backup</label>
+          <input type="file" id="restoreFile" accept=".json" class="w-full text-sm text-gray-500
+            file:mr-4 file:py-2 file:px-4
+            file:rounded-lg file:border-0
+            file:text-sm file:font-semibold
+            file:bg-indigo-50 file:text-indigo-700 dark:file:bg-indigo-900/30 dark:file:text-indigo-400
+            hover:file:bg-indigo-100 dark:hover:file:bg-indigo-900/40
+          ">
+          <button onclick="restoreBackup()" class="mt-2 w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition flex items-center justify-center">
+            <i class="fas fa-upload mr-2"></i> Restore Backup
+          </button>
+          <p class="text-xs text-red-500 dark:text-red-400 mt-2">Warning: This will replace all current data</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Modal -->
+  <div id="imageModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 w-full max-w-4xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Car Images</h3>
+        <button onclick="closeImageModal()" class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="modalImages" class="space-y-4 max-h-[70vh] overflow-y-auto"></div>
+    </div>
+  </div>
+</body>
+</html>
